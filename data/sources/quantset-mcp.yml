@@ -1,0 +1,22 @@
+name: QuantSet MCP server
+url: https://quantset.dev/docs/agents
+category: agents
+description: Official hosted OAuth 2.1 and API-key MCP server exposing 25 read-only tools over QuantSet's prices, SEC filings, ETF look-through holdings and screener.
+price: freemium
+price_note: same credits and plan limits as the REST API (mw_demo sandbox on sample tickers; 250 free credits on signup)
+auth: account
+terms:
+  url: https://quantset.dev/terms
+  store: conditional
+  redistribute: "no"
+  commercial: conditional
+  note: Same terms as the QuantSet REST API (internal research only; no public display or redistribution).
+pit:
+  value: partial
+mcp:
+  endpoint: https://api.quantset.dev/mcp
+  transport: remote
+  read_only: true
+  note: OAuth 2.1 or Bearer API key; local stdio package (@quantset/mcp) also available
+status: active
+verified: 2026-12-27
