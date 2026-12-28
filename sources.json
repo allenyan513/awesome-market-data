@@ -1,6 +1,6 @@
 {
   "generated_from": "data/sources/*.yml",
-  "count": 37,
+  "count": 39,
   "sources": [
     {
       "id": "alpha-vantage-mcp",
@@ -661,6 +661,67 @@
       ],
       "status": "active",
       "verified": "2026-10-19"
+    },
+    {
+      "id": "quantset-mcp",
+      "name": "QuantSet MCP server",
+      "url": "https://quantset.dev/docs/agents",
+      "category": "agents",
+      "description": "Official hosted OAuth 2.1 and API-key MCP server exposing 25 read-only tools over QuantSet's prices, SEC filings, ETF look-through holdings and screener.",
+      "price": "freemium",
+      "price_note": "same credits and plan limits as the REST API (mw_demo sandbox on sample tickers; 250 free credits on signup)",
+      "auth": "account",
+      "terms": {
+        "url": "https://quantset.dev/terms",
+        "store": "conditional",
+        "redistribute": "no",
+        "commercial": "conditional",
+        "note": "Same terms as the QuantSet REST API (internal research only; no public display or redistribution)."
+      },
+      "pit": {
+        "value": "partial"
+      },
+      "mcp": {
+        "endpoint": "https://api.quantset.dev/mcp",
+        "transport": "remote",
+        "read_only": true,
+        "note": "OAuth 2.1 or Bearer API key; local stdio package (@quantset/mcp) also available"
+      },
+      "status": "active",
+      "verified": "2026-12-27"
+    },
+    {
+      "id": "quantset",
+      "name": "QuantSet",
+      "url": "https://quantset.dev/docs",
+      "category": "prices",
+      "description": "REST and CSV API for US and 67-country daily prices (including delisted US listings), SEC XBRL statements, 13F/Form 4 ownership, and 4,899 ETF holdings.",
+      "price": "freemium",
+      "price_note": "sample listings free with mw_demo; 250 credits free on signup; paid plans from $19/month and non-expiring credit packs",
+      "auth": "key",
+      "rate_limit": "120 requests/minute (trial)",
+      "formats": [
+        "json",
+        "csv"
+      ],
+      "terms": {
+        "url": "https://quantset.dev/terms",
+        "store": "conditional",
+        "redistribute": "no",
+        "commercial": "conditional",
+        "quote": "You may not publicly display, publish, broadcast, redistribute, sublicense, resell, syndicate, or expose raw or derived QuantSet records to external users, customers, subscribers, or the general public.",
+        "note": "Sandbox, Developer and Pro plans cover personal or internal research only; internal business team usage requires the Commercial plan, and bulk catalog mirroring or redistribution is prohibited across all tiers."
+      },
+      "pit": {
+        "value": "partial",
+        "note": "SEC XBRL statement and filing endpoints record public filing timestamps (available_at) and support as_of and filed_before queries without overwriting pre-restatement filings; current screener and reference snapshots reflect the pinned snapshot_id."
+      },
+      "gotchas": [
+        "Generic default script User-Agent strings can be rejected by Cloudflare with edge error 1010 before reaching the API; send an explicit client User-Agent header.",
+        "Paginated reads pin a warehouse generation and return HTTP 409 (snapshot_changed) if a new snapshot rotates mid-scan, requiring pagination to restart from page one."
+      ],
+      "status": "active",
+      "verified": "2026-12-27"
     },
     {
       "id": "sec-company-tickers",
