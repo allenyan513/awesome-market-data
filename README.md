@@ -11,7 +11,7 @@ Most lists of financial APIs tell you what a source has and how many calls the f
 - **Commercial.** May a paid or ad-supported product use it?
 - **Point-in-time.** Does it say *when* each number became known (a filing timestamp, an acceptance date, a vintage), so a backtest does not use figures that were revised later?
 
-Each entry also lists the gotchas that cost a day to discover. 36 sources, each checked against its own terms page on the date shown.
+Each entry also lists the gotchas that cost a day to discover. 38 sources, each checked against its own terms page on the date shown.
 
 **Legend:** ✅ yes · ❌ no · 🟡 yes with conditions, or partly (read the note) · ❔ the terms don't say · — not applicable
 
@@ -89,6 +89,14 @@ Each entry also lists the gotchas that cost a day to discover. 36 sources, each 
   - Point-in-time: Depends on the dataset.
   - Gotcha: Anonymous calls are now refused ("A valid API key is required"), although older docs still describe an anonymous allowance.
   - Gotcha: The free WIKI prices set stopped updating in April 2018; there is no current free US price set.
+
+- [QuantSet](https://quantset.dev/docs) - REST and CSV API for US and 67-country daily prices (including delisted US listings), SEC XBRL statements, 13F/Form 4 ownership, and 4,899 ETF holdings.
+  - Free tier · API key · 120 requests/minute (trial) · JSON, CSV (sample listings free with mw_demo; 250 credits free on signup; paid plans from $19/month and non-expiring credit packs)
+  - Store 🟡 · Redistribute ❌ · Commercial 🟡 · Point-in-time 🟡 · [terms](https://quantset.dev/terms)
+  - Terms: Sandbox, Developer and Pro plans cover personal or internal research only; internal business team usage requires the Commercial plan, and bulk catalog mirroring or redistribution is prohibited across all tiers.
+  - Point-in-time: SEC XBRL statement and filing endpoints record public filing timestamps (available_at) and support as_of and filed_before queries without overwriting pre-restatement filings; current screener and reference snapshots reflect the pinned snapshot_id.
+  - Gotcha: Generic default script User-Agent strings can be rejected by Cloudflare with edge error 1010 before reaching the API; send an explicit client User-Agent header.
+  - Gotcha: Paginated reads pin a warehouse generation and return HTTP 409 (snapshot_changed) if a new snapshot rotates mid-scan, requiring pagination to restart from page one.
 
 - [Stooq](https://stooq.com/db/h/) - Free bulk and per-symbol daily, hourly and 5-minute price files for US and world markets.
   - Free · no key · CSV
@@ -306,6 +314,12 @@ Each entry also lists the gotchas that cost a day to discover. 36 sources, each 
   - Terms: Same terms as the Massive API.
   - MCP: `https://mcp.massive.com` · remote · read-only · hosted with OAuth, or local over stdio with MASSIVE_API_KEY; query_data writes only to its own in-memory SQLite
 
+- [QuantSet MCP server](https://quantset.dev/docs/agents) - Official hosted OAuth 2.1 and API-key MCP server exposing 25 read-only tools over QuantSet's prices, SEC filings, ETF look-through holdings and screener.
+  - Free tier · account (same credits and plan limits as the REST API (mw_demo sandbox on sample tickers; 250 free credits on signup))
+  - Store 🟡 · Redistribute ❌ · Commercial 🟡 · Point-in-time 🟡 · [terms](https://quantset.dev/terms)
+  - Terms: Same terms as the QuantSet REST API (internal research only; no public display or redistribution).
+  - MCP: `https://api.quantset.dev/mcp` · remote · read-only · OAuth 2.1 or Bearer API key; local stdio package (@quantset/mcp) also available
+
 - [SweetValueLab MCP server](https://sweetvaluelab.com/datasets#mcp) *(maintainer's project)* - Read-only MCP server with stock search, model valuations and market context (Treasury curve, sentiment) for US stocks.
   - Free · no key
   - Store ❔ · Redistribute 🟡 · Commercial ❔ · Point-in-time ❌ · [terms](https://sweetvaluelab.com/terms)
@@ -350,6 +364,8 @@ Still linked from old tutorials. Listed so you can stop looking.
 | [Nasdaq Trader symbol directory](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs) | Free | ❌ | ❌ | ❌ | ❌ | 2026-10-19 |
 | [Nasdaq.com internal API](https://www.nasdaq.com/market-activity) | Free | ❌ | ❌ | ❌ | ❌ | 2026-10-19 |
 | [OpenFIGI API](https://www.openfigi.com/api/documentation) | Free | ✅ | ✅ | ✅ | ❌ | 2026-10-19 |
+| [QuantSet](https://quantset.dev/docs) | Free tier | 🟡 | ❌ | 🟡 | 🟡 | 2026-12-27 |
+| [QuantSet MCP server](https://quantset.dev/docs/agents) | Free tier | 🟡 | ❌ | 🟡 | 🟡 | 2026-12-27 |
 | [SEC company tickers file](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) | Free | ✅ | ✅ | ✅ | ❌ | 2026-10-19 |
 | [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | Free | ✅ | ✅ | ✅ | ✅ | 2026-10-19 |
 | [SEC fails-to-deliver data](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) | Free | ✅ | ✅ | ✅ | 🟡 | 2026-10-19 |
